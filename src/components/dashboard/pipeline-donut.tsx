@@ -138,7 +138,7 @@ function arcPath(cx: number, cy: number, r: number, startRad: number, endRad: nu
 }
 
 function formatCurrencyShort(v: number): string {
-  if (v >= 1_000_000) return `$${(v / 1_000_000).toFixed(1)}M`
-  if (v >= 1_000) return `$${(v / 1_000).toFixed(1)}k`
-  return `$${v.toFixed(0)}`
+  if (v >= 1_000_000) return `₹${(v / 1_000_000).toFixed(1)}M`
+  if (v >= 1_000) return `₹${(v / 1_000).toFixed(1)}k`
+  return `₹${v.toFixed(0)}`
 }
