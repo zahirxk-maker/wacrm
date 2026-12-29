@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     follow: false,
   },
   icons: {
-    icon: [{ url: "/gulshan-logo.png" }],
+    icon: [{ url: "/favicon.png" }],
   },
   formatDetection: {
     email: false,
