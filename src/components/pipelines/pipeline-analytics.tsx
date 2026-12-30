@@ -80,12 +80,14 @@ export function PipelineAnalytics({ stages, deals }: PipelineAnalyticsProps) {
       const ts = d.updated_at ?? d.created_at;
       return ts ? new Date(ts) >= monthStart : false;
     };
-    const wonThisMonth = deals.filter(
-      (d) => d.status === "won" && thisMonth(d),
-    ).length;
-    const lostThisMonth = deals.filter(
-      (d) => d.status === "lost" && thisMonth(d),
-    ).length;
+   const wonThisMonth = deals.filter((d) => {
+  const stageName = stageById.get(d.stage_id)?.name?.toLowerCase() ?? "";
+  return (d.status === "won" || stageName.includes("won")) && thisMonth(d);
+}).length;
+const lostThisMonth = deals.filter((d) => {
+  const stageName = stageById.get(d.stage_id)?.name?.toLowerCase() ?? "";
+  return (d.status === "lost" || stageName.includes("lost")) && thisMonth(d);
+}).length;
 
     return {
       totalCount,
